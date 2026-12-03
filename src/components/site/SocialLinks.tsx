@@ -3,8 +3,7 @@ import fallback from "@/data/social-links.json";
 
 type SocialLink = { id: string; platform: string; url: string; display_name: string; sort_order?: number };
 
-const ENDPOINT =
-  "https://api-v3.therama.dev/rest/v1/social_links?select=id,platform,url,display_name,sort_order&is_active=eq.true&order=sort_order.asc";
+const ENDPOINT = "https://apps-api.therama.dev/v1/social-links";
 const CACHE_KEY = "spellb-social-links-v1";
 
 const FALLBACK: SocialLink[] = (fallback as SocialLink[]).map((item, index) => ({ ...item, sort_order: item.sort_order ?? index }));
